@@ -1,0 +1,37 @@
+'''
+
+
+ci_result_list= np.zeros(10000)
+
+for i in range(10000):
+    random_a = np.random.choice(third_instar, 36)
+    random_b = np.random.choice(second_instar, 24)
+    
+    random_a_median = np.median(random_a)
+    random_b_median = np.median(random_b)
+    
+    random_median_difference = random_a_median-random_b_median
+    
+    ci_result_list[i] = random_median_difference
+    
+
+ci_result_list.sort()
+
+lower_bound = (2*m_obs - ci_result_list[49]) #calculate lower boundary
+
+
+
+upper_bound = (2*m_obs - ci_result_list[9949])#calculate upper boundary
+
+
+p=sns.displot(data=ci_result_list,bins=25)
+p.set(xlabel="difference")
+
+plt.axvline(lower_bound, color="red")
+plt.axvline(upper_bound, color="yellow")
+
+print('99% confidence interval: {} , {}'.format(upper_bound,lower_bound))
+
+
+
+'''
